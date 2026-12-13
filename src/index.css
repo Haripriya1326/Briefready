@@ -1,0 +1,574 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:#152840;color:#F0D5AF}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
+:focus-visible{outline:2px solid #D6B36A;outline-offset:2px}
+::selection{background:#D6B36A;color:#152840}
+.card{background:#1D3757;color:#F0D5AF;border:1px solid rgba(240,213,175,.2);box-shadow:0 1px 2px rgba(0,0,0,.15),0 12px 30px -14px rgba(0,0,0,.45)}
+.metal{border:1px solid transparent;background:linear-gradient(#1D3757,#1D3757) padding-box,linear-gradient(135deg,#D6B36A,#E8CE91 35%,#C5CDD5 62%,#D6B36A) border-box}
+.metal.bg-white{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#D6B36A,#E8CE91 35%,#C5CDD5 62%,#D6B36A) border-box}
+.bg-white{color:#152840}
+.field{width:100%;background:#fff;border:1px solid #D9C5A8;padding:.6rem .75rem;font-size:.9rem;color:#152840}
+.field:focus{border-color:#D6B36A;box-shadow:0 0 0 3px rgba(214,179,106,.3);outline:none}
+.field:disabled{background:#E9E2D4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem;font-size:.875rem;font-weight:600;border:1px solid #F0D5AF;background:#F0D5AF;color:#152840;transition:.2s}
+.btn:hover{background:#F6E3C3;transform:translateY(-1px)}
+.btn-o{background:transparent;color:#F0D5AF;border-color:rgba(240,213,175,.45)}.btn-o:hover{background:rgba(240,213,175,.12);border-color:#D6B36A}
+.bg-white.btn-o,.card .btn-o{color:#F0D5AF}
+.gold-btn{position:relative;color:#152840;font-weight:600;border:1.5px solid transparent;background:linear-gradient(135deg,#F0D5AF,#F8E6C6) padding-box,linear-gradient(100deg,#D6B36A,#fff,#C5CDD5,#D6B36A) border-box;background-size:100% 100%,300% 100%;animation:shimmer 4s linear infinite;transition:transform .2s,box-shadow .2s}
+.gold-btn:hover{box-shadow:0 0 0 3px rgba(214,179,106,.35),0 12px 26px -8px rgba(0,0,0,.6);transform:translateY(-1px)}
+.gold-btn:active{transform:translateY(1px) scale(.99)}
+aside a:hover,aside button:hover{background:rgba(21,40,64,.08)}
+@keyframes shimmer{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
+@keyframes blob{0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%;transform:translate(0,0) rotate(0)}50%{border-radius:58% 42% 38% 62%/55% 60% 40% 45%;transform:translate(24px,-30px) rotate(25deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(240,213,175,.55)}100%{box-shadow:0 0 0 22px rgba(240,213,175,0)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.blob{animation:blob 16s ease-in-out infinite;filter:blur(40px)}
+.cta-pulse{animation:pulse-ring 1.8s ease-out infinite}
+.tilt-card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.tilt-card:hover{transform:translateY(-8px) rotate(-1.2deg);border-color:#D6B36A;box-shadow:0 22px 40px -16px rgba(0,0,0,.6),0 0 0 1px #D6B36A}
+.tilt-card:hover .wig{animation:wiggle .6s ease-in-out}
+.sticker{background:#F0D5AF;color:#152840;box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+.sticker *{--tw-text-opacity:1}
+.grid-dots{background-image:radial-gradient(rgba(240,213,175,.16) 1px,transparent 1px);background-size:22px 22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.noprint,aside{display:none!important}main{padding:0!important}}
+[role=dialog].bg-navy\/50{background:rgba(8,16,28,.72)}
+.field{transition:border-color .2s,box-shadow .25s,transform .2s}
+.np .field:focus{transform:translateY(-1px);box-shadow:0 0 0 3px rgba(214,179,106,.35),0 10px 22px -12px rgba(0,0,0,.6)}
+.np div:focus-within>label:not(.flex){color:#D6B36A;transition:color .2s}
+.np fieldset:focus-within legend{color:#D6B36A}
+.bg-white .text-slate2{color:#536477}
+.bg-white h1,.bg-white h2,.bg-white h3{color:#152840}
+
+
+/* =====================================================
+   BRIEFREADY APP-WIDE FLOATING BACKGROUND
+   Applies to Overview, New Project, Clarity Map,
+   Clarity Lens, Scope Boundary, Project Brief,
+   Client Questions, My Projects, My Account and Settings.
+===================================================== */
+
+.briefready-global-bg {
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  contain: paint;
+}
+
+/* Ambient gold / champagne light */
+.br-orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+  will-change: transform;
+}
+
+.br-orb-one {
+  width: clamp(230px, 32vw, 440px);
+  height: clamp(230px, 32vw, 440px);
+  top: 4%;
+  left: 16%;
+  background: radial-gradient(circle, rgba(214,179,106,.22) 0%, rgba(214,179,106,.08) 42%, transparent 72%);
+  animation: br-orb-drift-one 17s ease-in-out infinite;
+}
+
+.br-orb-two {
+  width: clamp(260px, 36vw, 500px);
+  height: clamp(260px, 36vw, 500px);
+  right: -5%;
+  bottom: -8%;
+  background: radial-gradient(circle, rgba(240,213,175,.17) 0%, rgba(214,179,106,.07) 45%, transparent 72%);
+  animation: br-orb-drift-two 21s ease-in-out infinite;
+}
+
+.br-orb-three {
+  width: clamp(170px, 22vw, 300px);
+  height: clamp(170px, 22vw, 300px);
+  top: 42%;
+  left: 54%;
+  background: radial-gradient(circle, rgba(214,179,106,.16) 0%, transparent 72%);
+  animation: br-orb-drift-three 14s ease-in-out infinite;
+}
+
+/* Large visible orbital rings */
+.br-ring {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(232,206,145,.23);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.br-ring-one {
+  width: clamp(250px, 29vw, 390px);
+  height: clamp(250px, 29vw, 390px);
+  top: 7%;
+  right: 10%;
+  border-style: dashed;
+  border-width: 1.5px;
+}
+
+.br-ring-two {
+  width: clamp(190px, 23vw, 310px);
+  height: clamp(190px, 23vw, 310px);
+  bottom: 8%;
+  left: 24%;
+  border-style: dotted;
+  border-width: 2px;
+}
+
+.br-ring-three {
+  width: 135px;
+  height: 135px;
+  top: 48%;
+  right: 36%;
+  border-color: rgba(214,179,106,.17);
+}
+
+/* Floating diamonds */
+.br-diamond {
+  position: absolute;
+  display: block;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(232,206,145,.45);
+  pointer-events: none;
+}
+
+.br-diamond-one {
+  top: 32%;
+  left: 12%;
+}
+
+.br-diamond-two {
+  right: 18%;
+  bottom: 23%;
+  width: 30px;
+  height: 30px;
+  border-color: rgba(240,213,175,.4);
+}
+
+/* Document and workflow symbols */
+.br-floating-icon {
+  color: rgba(240,213,175,.34);
+  filter: drop-shadow(0 0 9px rgba(214,179,106,.20));
+  will-change: transform;
+}
+
+/* Particles are deliberately stronger so they remain visible on navy */
+.br-particle {
+  position: absolute;
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #E8CE91;
+  opacity: .7;
+  box-shadow: 0 0 9px 2px rgba(214,179,106,.48);
+  will-change: transform, opacity;
+}
+
+.br-particle-large {
+  width: 8px;
+  height: 8px;
+  background: #F0D5AF;
+  box-shadow: 0 0 15px 4px rgba(214,179,106,.55);
+}
+
+/* Thin ambient beams */
+.br-light-beam {
+  position: absolute;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(232,206,145,.34), transparent);
+  transform-origin: center;
+}
+
+.br-light-beam-one {
+  width: min(42vw, 560px);
+  top: 28%;
+  left: 28%;
+  transform: rotate(28deg);
+}
+
+.br-light-beam-two {
+  width: min(38vw, 480px);
+  right: 4%;
+  bottom: 30%;
+  transform: rotate(-32deg);
+}
+
+/* Slow ambient movement */
+@keyframes br-orb-drift-one {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(38px, -28px, 0) scale(1.1); }
+}
+
+@keyframes br-orb-drift-two {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-34px, -32px, 0) scale(1.08); }
+}
+
+@keyframes br-orb-drift-three {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-22px, 30px, 0); }
+}
+
+/* Keep the background decorative and behind page content */
+.briefready-global-bg,
+.briefready-global-bg * {
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .br-ring-one {
+    right: -110px;
+  }
+
+  .br-ring-two {
+    left: -100px;
+  }
+
+  .br-light-beam {
+    opacity: .45;
+  }
+
+  .br-floating-icon {
+    opacity: .7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-orb,
+  .br-ring,
+  .br-diamond,
+  .br-particle,
+  .br-floating-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =====================================================
+   SIGN-IN / SIGN-UP LEFT PANEL - VISIBLE FLOATING MOTION
+===================================================== */
+
+.auth-motion-panel {
+  isolation: isolate;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 24% 28%, rgba(214,179,106,.13), transparent 42%),
+    radial-gradient(ellipse at 78% 72%, rgba(240,213,175,.09), transparent 40%),
+    #152840;
+}
+
+.auth-motion-layer {
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Warm champagne ambient glows */
+.auth-glow {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.auth-glow-a {
+  width: 340px;
+  height: 340px;
+  top: 12%;
+  left: 12%;
+  background: radial-gradient(circle, rgba(214,179,106,.22), rgba(214,179,106,.06) 48%, transparent 72%);
+  animation: authGlowDrift 13s ease-in-out infinite;
+}
+
+.auth-glow-b {
+  width: 390px;
+  height: 390px;
+  right: -8%;
+  bottom: 4%;
+  background: radial-gradient(circle, rgba(240,213,175,.17), rgba(214,179,106,.05) 48%, transparent 72%);
+  animation: authGlowDrift 17s ease-in-out infinite reverse;
+}
+
+.auth-glow-c {
+  width: 190px;
+  height: 190px;
+  top: 48%;
+  left: 48%;
+  background: radial-gradient(circle, rgba(232,206,145,.18), transparent 72%);
+  animation: authGlowDrift 10s ease-in-out infinite;
+}
+
+/* Large orbital rings */
+.auth-orbit {
+  position: absolute;
+  display: block;
+  border: 1.5px solid rgba(232,206,145,.38);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-orbit-a {
+  width: 330px;
+  height: 330px;
+  top: 15%;
+  right: 8%;
+  border-style: dashed;
+  animation: authOrbitSpin 48s linear infinite;
+}
+
+.auth-orbit-b {
+  width: 245px;
+  height: 245px;
+  bottom: 7%;
+  left: 9%;
+  border-width: 2px;
+  border-style: dotted;
+  animation: authOrbitSpin 38s linear infinite reverse;
+}
+
+.auth-orbit-c {
+  width: 125px;
+  height: 125px;
+  top: 43%;
+  left: 40%;
+  border-color: rgba(240,213,175,.27);
+  animation: authOrbitSpin 24s linear infinite;
+}
+
+/* Floating diamonds */
+.auth-diamond {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border: 1.5px solid rgba(240,213,175,.58);
+  pointer-events: none;
+}
+
+.auth-diamond-a {
+  top: 37%;
+  left: 13%;
+  animation: authDiamondFloat 11s ease-in-out infinite;
+}
+
+.auth-diamond-b {
+  width: 38px;
+  height: 38px;
+  right: 21%;
+  bottom: 24%;
+  border-color: rgba(214,179,106,.7);
+  animation: authDiamondFloat 9s ease-in-out infinite reverse;
+}
+
+/* BriefReady status labels */
+.auth-float-label {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid rgba(232,206,145,.72);
+  border-radius: 6px;
+  background: rgba(240,213,175,.94);
+  color: #152840;
+  box-shadow: 0 12px 30px rgba(0,0,0,.24), 0 0 18px rgba(214,179,106,.12);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.auth-label-confirmed {
+  top: 28%;
+  right: 13%;
+  animation: authCardFloat 7s ease-in-out infinite;
+}
+
+.auth-label-unclear {
+  top: 62%;
+  left: 12%;
+  animation: authCardFloat 9s ease-in-out infinite reverse;
+}
+
+.auth-label-missing {
+  right: 17%;
+  bottom: 16%;
+  animation: authCardFloat 8s ease-in-out infinite;
+}
+
+.auth-status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+}
+
+.auth-status-green {
+  background: #3F7D5B;
+  box-shadow: 0 0 10px rgba(63,125,91,.75);
+}
+
+.auth-status-amber {
+  background: #B9832F;
+  box-shadow: 0 0 10px rgba(185,131,47,.75);
+}
+
+.auth-status-red {
+  background: #A24B4B;
+  box-shadow: 0 0 10px rgba(162,75,75,.75);
+}
+
+/* Floating workflow icons */
+.auth-floating-icon {
+  position: absolute;
+  color: rgba(240,213,175,.42);
+  filter: drop-shadow(0 0 12px rgba(214,179,106,.3));
+  animation: authIconFloat 10s ease-in-out infinite;
+}
+
+.auth-icon-file {
+  top: 18%;
+  left: 48%;
+  animation-delay: -2s;
+}
+
+.auth-icon-list {
+  right: 10%;
+  top: 52%;
+  animation-delay: -5s;
+}
+
+.auth-icon-network {
+  left: 22%;
+  bottom: 17%;
+  animation-delay: -3s;
+}
+
+.auth-icon-spark {
+  top: 43%;
+  right: 37%;
+  color: rgba(232,206,145,.75);
+  animation-delay: -1s;
+}
+
+/* Fine connecting beams */
+.auth-connection {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,206,145,.55), transparent);
+  pointer-events: none;
+}
+
+.auth-connection-a {
+  width: 65%;
+  top: 40%;
+  left: 18%;
+  transform: rotate(24deg);
+}
+
+.auth-connection-b {
+  width: 55%;
+  bottom: 29%;
+  right: 3%;
+  transform: rotate(-28deg);
+}
+
+/* High-visibility floating particles */
+.auth-spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #E8CE91;
+  opacity: .7;
+  box-shadow: 0 0 10px 2px rgba(232,206,145,.58);
+  animation-name: authParticleDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.auth-spark-large {
+  width: 9px;
+  height: 9px;
+  background: #F0D5AF;
+  box-shadow: 0 0 17px 4px rgba(240,213,175,.62);
+}
+
+/* Auth motion keyframes */
+@keyframes authGlowDrift {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(28px,-30px,0) scale(1.1); }
+}
+
+@keyframes authOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes authDiamondFloat {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-24px) rotate(90deg); }
+}
+
+@keyframes authCardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-17px); }
+}
+
+@keyframes authIconFloat {
+  0%, 100% { transform: translate3d(0,0,0) rotate(-4deg); }
+  50% { transform: translate3d(12px,-23px,0) rotate(7deg); }
+}
+
+@keyframes authParticleDrift {
+  0%, 100% { opacity: .18; transform: translate3d(0,0,0) scale(.7); }
+  50% { opacity: .95; transform: translate3d(8px,-30px,0) scale(1.35); }
+}
+
+/* Keep login animation elegant on smaller screens */
+@media (max-width: 900px) {
+  .auth-orbit-a {
+    right: -70px;
+  }
+
+  .auth-label-confirmed {
+    right: 7%;
+  }
+
+  .auth-label-missing {
+    right: 8%;
+  }
+}
+
+/* Account page should be visible immediately on first navigation.
+   Avoid hidden/staggered initial states on the account content. */
+.account-page {
+  opacity: 1;
+  visibility: visible;
+  min-height: 240px;
+}
+
+.account-page > *,
+.account-page section {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-motion-layer *,
+  .auth-motion-panel *,
+  .account-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
